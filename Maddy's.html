@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maddy's</title>
+    <link rel="stylesheet" type="text/css" href="retro_style.css">
+    <link rel="stylesheet" type="text/css" href="dark_mode.css">
+</head>
+<body>
+    <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    <h1>Welcome to Maddy's Retro Page</h1>
+    <p class="intro">This is a sample paragraph to demonstrate the retro styling applied through an external stylesheet.</p>
+    <p id="highlight">This paragraph is highlighted using an ID selector from the external CSS file.</p>
+    <p class="footer">Thank you for visiting Maddy's retro-themed webpage!</p>
+
+    <script>
+        // Check if dark mode preference is saved
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.toggle-btn').textContent = '☀️ Light Mode';
+        }
+
+        function toggleDarkMode() {
+            const body = document.body;
+            const btn = document.querySelector('.toggle-btn');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+                btn.textContent = '☀️ Light Mode';
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                btn.textContent = '🌙 Dark Mode';
+            }
+        }
+    </script>
+</body>
+</html>

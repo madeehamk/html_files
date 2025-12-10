@@ -1,0 +1,8 @@
+
+.bg{
+    width: full;
+    height: 550px;
+    background: #020024;
+    background: linear-gradient(90deg, rgba(2, 0, 36, 1) 0%, rgb(60, 226, 152) 23%, rgba(7, 65, 158, 1) 53%, rgba(0, 212, 255, 1) 97%);
+
+}

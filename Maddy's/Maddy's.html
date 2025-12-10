@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maddy's</title>
+    <link rel="stylesheet" type="text/css" href="retro_style.css">
+    <link rel="stylesheet" type="text/css" href="dark_mode.css">
+</head>
+<body>
+    <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    <h1>Welcome to Maddy's Retro Cafe</h1>
+    <navbar class="nav navbar-expand-lg">
+        <div class="language-selector">
+            <label for="language-dropdown">English</label>
+            <select id="language-dropdown" onchange="changeLanguage(this.value)">
+                
+                <option value="es">Español (Spanish)</option>
+                <option value="fr">Français (French)</option>
+                <option value="de">Deutsch (German)</option>
+                <option value="it">Italiano (Italian)</option>
+                <option value="ja">日本語 (Japanese)</option>
+                <option value="zh">中文 (Chinese)</option>
+                <option value="pt">Português (Portuguese)</option>
+            </select>
+        </div>
+    </navbar>
+    /*darkmode toggle js */
+    <script>
+        // Check if dark mode preference is saved
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.toggle-btn').textContent = '☀️ Light Mode';
+        }
+
+        function toggleDarkMode() {
+            const body = document.body;
+            const btn = document.querySelector('.toggle-btn');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+                btn.textContent = '☀️ Light Mode';
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                btn.textContent = '🌙 Dark Mode';
+            }
+        }
+
+        // Language change function
+        function changeLanguage(lang) {
+            localStorage.setItem('selectedLanguage', lang);
+            alert(`Language changed to: ${lang.toUpperCase()}\n(Full translation integration coming soon)`);
+        }
+
+        // Load saved language on page load
+        const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+        document.getElementById('language-dropdown').value = savedLang;
+    </script>
+</body>
+</html>
